@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subarna Bhowmik — Content Strategist & Storyteller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2ec;
+    --cream: #ede9e0;
+    --rust: #b84c2b;
+    --rust-light: #e8795a;
+    --muted: #7a756c;
+    --border: #d4cfc6;
+    --white: #fdfcf9;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.2rem 3rem; display: flex; justify-content: space-between; align-items: center; background: rgba(245, 242, 236, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rust); }
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+  .hero-left { padding: 8rem 4rem 6rem 6rem; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .hero-left::after { content: ''; position: absolute; right: 0; top: 15%; bottom: 15%; width: 1px; background: linear-gradient(to bottom, transparent, var(--border), transparent); }
+  .hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--rust); }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .hero-name em { font-style: italic; color: var(--rust); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 300; font-style: italic; color: var(--muted); margin-bottom: 2.5rem; letter-spacing: 0.02em; }
+  .hero-bio { font-size: 0.95rem; font-weight: 300; color: var(--muted); max-width: 38ch; margin-bottom: 3rem; line-height: 1.8; }
+  .hero-stats { display: flex; gap: 2.5rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--ink); line-height: 1; display: block; }
+  .stat-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; display: block; }
+  .hero-cta { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.8rem; background: var(--ink); color: var(--paper); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.25s, transform 0.2s; }
+  .btn-primary:hover { background: var(--rust); transform: translateY(-1px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; border: 1px solid var(--border); color: var(--ink); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: var(--rust); color: var(--rust); }
+  .hero-right { background: var(--cream); display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem; position: relative; overflow: hidden; }
+  .hero-right-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 20%, rgba(184, 76, 43, 0.08) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(184, 76, 43, 0.05) 0%, transparent 50%); }
+  .hero-quote { position: relative; z-index: 2; }
+  .hero-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 8rem; line-height: 0.6; color: var(--rust); opacity: 0.3; margin-bottom: 0.5rem; display: block; }
+  .hero-quote-text { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; font-weight: 300; line-height: 1.6; color: var(--ink); max-width: 36ch; margin-bottom: 1.5rem; }
+  .hero-quote-attr { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .hero-scroll { position: absolute; bottom: 2.5rem; right: 4rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 3rem; background: linear-gradient(to bottom, var(--muted), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  section { padding: 7rem 6rem; }
+  .section-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; display: inline-block; width: 1.5rem; height: 1px; background: var(--rust); }
+  .section-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 3rem; }
+  .section-heading em { font-style: italic; color: var(--rust); }
+  .about { background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-text p { font-size: 1rem; font-weight: 300; color: var(--muted); line-height: 1.9; margin-bottom: 1.5rem; }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+  .about-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-card { padding: 1.8rem 2rem; border: 1px solid var(--border); background: var(--paper); position: relative; }
+  .about-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--rust); }
+  .about-card-title { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.5rem; }
+  .about-card-body { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+  .ebook-section { background: var(--ink); color: var(--paper); display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; padding: 0; overflow: hidden; }
+  .ebook-left { padding: 7rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .ebook-left .section-label { color: var(--rust-light); }
+  .ebook-left .section-label::before { background: var(--rust-light); }
+  .ebook-left .section-heading { color: var(--paper); margin-bottom: 1.5rem; }
+  .ebook-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border: 1px solid var(--rust); color: var(--rust-light); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; width: fit-content; }
+  .ebook-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .ebook-desc { font-size: 0.95rem; font-weight: 300; color: rgba(245, 242, 236, 0.65); line-height: 1.9; max-width: 40ch; margin-bottom: 2.5rem; }
+  .ebook-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .ebook-tag { padding: 0.3rem 0.8rem; background: rgba(245, 242, 236, 0.07); border: 1px solid rgba(245, 242, 236, 0.15); font-size: 0.7rem; color: rgba(245, 242, 236, 0.6); }
+  .ebook-right { background: #161510; display: flex; align-items: center; justify-content: center; padding: 5rem; position: relative; overflow: hidden; flex-direction: column; gap: 2rem; }
+  .ebook-right::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(184, 76, 43, 0.12) 0%, transparent 70%); }
+  .book-cover { position: relative; z-index: 2; width: 200px; background: linear-gradient(135deg, #1a1714 0%, #2a2420 100%); border: 1px solid rgba(184, 76, 43, 0.4); padding: 3rem 2.5rem; box-shadow: 20px 20px 60px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.04); transform: perspective(800px) rotateY(-8deg) rotateX(2deg); transition: transform 0.4s ease; }
+  .book-cover:hover { transform: perspective(800px) rotateY(-4deg) rotateX(1deg) translateY(-5px); }
+  .book-cover-ornament { width: 30px; height: 1px; background: var(--rust); margin: 0 auto 1.5rem; }
+  .book-cover-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; font-weight: 300; color: var(--paper); text-align: center; line-height: 1.4; margin-bottom: 0.8rem; }
+  .book-cover-sub { font-size: 0.58rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245, 242, 236, 0.4); text-align: center; margin-bottom: 1.5rem; }
+  .book-cover-divider { width: 1px; height: 30px; background: rgba(184, 76, 43, 0.4); margin: 0 auto 1.5rem; }
+  .book-cover-author { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-weight: 300; color: rgba(245, 242, 236, 0.6); text-align: center; }
+  .book-excerpt { position: relative; z-index: 2; padding: 1.5rem; border: 1px solid rgba(245, 242, 236, 0.08); max-width: 300px; }
+  .book-excerpt-label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust-light); margin-bottom: 0.8rem; }
+  .book-excerpt-text { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-style: italic; font-weight: 300; color: rgba(245, 242, 236, 0.55); line-height: 1.7; }
+  .experience { background: var(--paper); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); }
+  .exp-item { padding: 2.5rem; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  .exp-item:nth-child(odd) { border-right: 1px solid var(--border); }
+  .exp-item:hover { background: var(--cream); }
+  .exp-period { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .exp-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+  .exp-company { font-size: 0.8rem; font-weight: 500; color: var(--rust); letter-spacing: 0.05em; margin-bottom: 1rem; }
+  .exp-desc { font-size: 0.88rem; font-weight: 300; color: var(--muted); line-height: 1.75; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .exp-tag { padding: 0.2rem 0.6rem; background: transparent; border: 1px solid var(--border); font-size: 0.65rem; color: var(--muted); }
+  .work { background: var(--cream); }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .work-card { background: var(--white); border: 1px solid var(--border); padding: 2rem; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .work-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(14, 14, 14, 0.08); }
+  .work-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--rust); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  .work-card:hover::after { transform: scaleX(1); }
+  .work-card-cat { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 1rem; }
+  .work-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.8rem; line-height: 1.3; }
+  .work-card-desc { font-size: 0.85rem; font-weight: 300; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .work-card-link { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s, gap 0.2s; }
+  .work-card-link:hover { color: var(--rust); gap: 0.7rem; }
+  .skills-section { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .skill-group { background: var(--white); padding: 2rem; }
+  .skill-group-title { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .skill-list li { font-size: 0.85rem; font-weight: 300; color: var(--muted); padding-left: 1rem; position: relative; }
+  .skill-list li::before { content: '—'; position: absolute; left: 0; color: var(--rust); font-size: 0.7rem; }
+  .writing { background: var(--paper); }
+  .writing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .writing-item { background: var(--white); padding: 2rem 2.5rem; display: flex; align-items: flex-start; gap: 1.5rem; transition: background 0.2s; text-decoration: none; color: inherit; }
+  .writing-item:hover { background: var(--cream); }
+  .writing-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--border); line-height: 1; flex-shrink: 0; min-width: 2.5rem; transition: color 0.2s; }
+  .writing-item:hover .writing-num { color: var(--rust); opacity: 0.5; }
+  .writing-type { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.4rem; }
+  .writing-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .writing-desc { font-size: 0.83rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
+  .research { background: var(--cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .research-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+  .research-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; font-style: italic; color: var(--ink); line-height: 1.4; margin-bottom: 1.2rem; }
+  .research-meta { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 1.5rem; }
+  .research-desc { font-size: 0.9rem; font-weight: 300; color: var(--muted); line-height: 1.85; }
+  .research-right { padding: 2.5rem; background: var(--white); border: 1px solid var(--border); }
+  .research-right-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+  .research-keyword { display: inline-block; padding: 0.3rem 0.7rem; border: 1px solid var(--border); font-size: 0.72rem; color: var(--muted); margin: 0.2rem; font-weight: 300; }
+  .contact { background: var(--ink); color: var(--paper); text-align: center; padding: 8rem 6rem; }
+  .contact .section-label { color: var(--rust-light); justify-content: center; }
+  .contact .section-label::before { background: var(--rust-light); }
+  .contact .section-heading { color: var(--paper); margin-bottom: 1.5rem; }
+  .contact-sub { font-size: 1rem; font-weight: 300; color: rgba(245, 242, 236, 0.55); margin-bottom: 3rem; max-width: 45ch; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .contact-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; border: 1px solid rgba(245, 242, 236, 0.2); color: rgba(245, 242, 236, 0.7); font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .contact-link:hover { border-color: var(--rust); color: var(--rust-light); }
+  .contact-link.primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+  .contact-link.primary:hover { background: var(--rust-light); border-color: var(--rust-light); }
+  .contact-divider { width: 1px; height: 60px; background: rgba(245, 242, 236, 0.1); margin: 0 auto 3rem; }
+  .contact-details { display: flex; justify-content: center; gap: 4rem; font-size: 0.82rem; color: rgba(245, 242, 236, 0.4); }
+  .contact-detail strong { display: block; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245, 242, 236, 0.25); margin-bottom: 0.3rem; }
+  footer { background: #080806; padding: 2rem 6rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(245, 242, 236, 0.06); }
+  .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300; color: rgba(245, 242, 236, 0.3); }
+  .footer-copy { font-size: 0.7rem; color: rgba(245, 242, 236, 0.2); letter-spacing: 0.08em; }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; } .nav-links { gap: 1.5rem; } .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 8rem 3rem 4rem; } .hero-right { display: none; } section { padding: 5rem 3rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; } .ebook-section { grid-template-columns: 1fr; }
+    .ebook-right { padding: 3rem; min-height: 350px; } .exp-grid { grid-template-columns: 1fr; }
+    .exp-item:nth-child(odd) { border-right: none; } .work-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); } .writing-grid { grid-template-columns: 1fr; }
+    .research-inner { grid-template-columns: 1fr; gap: 2rem; } .contact { padding: 5rem 3rem; }
+    footer { padding: 2rem 3rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .contact-details { gap: 2rem; flex-wrap: wrap; }
+  }
+  @media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; } .skills-grid { grid-template-columns: 1fr; } .hero-stats { gap: 1.5rem; } .hero-cta { flex-direction: column; align-items: flex-start; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Subarna Bhowmik</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Content Strategist & Brand Storyteller</span>
+    <h1 class="hero-name">Subarna<br><em>Bhowmik</em></h1>
+    <p class="hero-title">Turning brand strategy into words that stick.</p>
+    <p class="hero-bio">4+ years building content strategies, brand narratives, and campaign frameworks for international brands — from brief to execution, independently. MBA Marketing · Published Researcher · Fiction Author.</p>
+    <div class="hero-stats">
+      <div><span class="stat-num">100K+</span><span class="stat-label">Words Delivered</span></div>
+      <div><span class="stat-num">4+</span><span class="stat-label">Years in Strategy</span></div>
+      <div><span class="stat-num">88%</span><span class="stat-label">MBA GPA</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch →</a>
+      <a href="#work" class="btn-ghost">View Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-quote">
+      <span class="hero-quote-mark">"</span>
+      <p class="hero-quote-text">Even if you're dying — even if you're already dead inside — there's still something worth living for.</p>
+      <span class="hero-quote-attr">— The Hospital Pill, by Subarna Bhowmik</span>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-text fade-in">
+    <div class="section-label">About Me</div>
+    <h2 class="section-heading">Strategy meets<br><em>storytelling.</em></h2>
+    <p>I'm a <strong>Content Strategist and Brand Storyteller</strong> with over 4 years of experience building content strategies and brand narratives for international digital brands. I've independently managed entire content functions — no team, no handholding — just a brief and a deadline.</p>
+    <p>At <strong>Comico Japan</strong> — a leading manga and webtoon platform with millions of readers across Asia — I owned every piece of brand communication across multiple markets for 4+ years. Campaign concepts, social copy, seasonal messaging, audience strategy — all mine.</p>
+    <p>I also write <strong>fiction</strong>. My debut novella <em>The Hospital Pill</em> is currently under discussion for adaptation into a short Instagram film by a renowned content creator and actor in Dehradun. That's not a coincidence — it's what happens when storytelling runs through everything you do.</p>
+  </div>
+  <div class="about-right fade-in">
+    <div class="about-card"><div class="about-card-title">Content Strategy</div><div class="about-card-body">Brand messaging frameworks, content roadmaps, campaign concepts — built from audience insight and executed with precision.</div></div>
+    <div class="about-card"><div class="about-card-title">Brand Storytelling</div><div class="about-card-body">Translating a brand's identity into copy that resonates — across formats, markets, and channels.</div></div>
+    <div class="about-card"><div class="about-card-title">International Marketing</div><div class="about-card-body">Cross-cultural content adaptation across Japan, India, and Southeast Asian markets.</div></div>
+    <div class="about-card"><div class="about-card-title">Original Writing</div><div class="about-card-body">100,000+ words across fiction, non-fiction, ghostwriting, and research — all original, all mine.</div></div>
+  </div>
+</section>
+
+<section class="ebook-section" id="ebook">
+  <div class="ebook-left fade-in">
+    <div class="section-label">Featured Creative Work</div>
+    <h2 class="section-heading">The Hospital<br><em>Pill</em></h2>
+    <div class="ebook-badge">Under discussion · Instagram Film Adaptation</div>
+    <p class="ebook-desc">A debut novella about grief, love, and the small moments that make life worth holding onto. Set between a hospital ward and a gallery, it's the story of Rahul, Subhi, and Arie — and the promises we make to people who leave too soon. Currently under discussion for adaptation into a short film by a renowned content creator and actor in Dehradun.</p>
+    <div class="ebook-tags">
+      <span class="ebook-tag">Literary Fiction</span>
+      <span class="ebook-tag">Contemporary</span>
+      <span class="ebook-tag">Grief & Healing</span>
+      <span class="ebook-tag">Short Film Adaptation</span>
+      <span class="ebook-tag">Dehradun</span>
+    </div>
+  </div>
+  <div class="ebook-right">
+    <div class="book-cover">
+      <div class="book-cover-ornament"></div>
+      <div class="book-cover-title">The Hospital Pill</div>
+      <div class="book-cover-sub">The girl with the Gojo pin</div>
+      <div class="book-cover-divider"></div>
+      <div class="book-cover-author">Subarna Bhowmik</div>
+    </div>
+    <div class="book-excerpt">
+      <div class="book-excerpt-label">Opening Lines</div>
+      <p class="book-excerpt-text">"No. It's not about a pill. It's about a promise."</p>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="section-label fade-in">Experience</div>
+  <h2 class="section-heading fade-in">Where I've <em>worked.</em></h2>
+  <div class="exp-grid">
+    <div class="exp-item fade-in">
+      <div class="exp-period">Feb 2026 — Present</div>
+      <div class="exp-title">Content & Marketing Strategist</div>
+      <div class="exp-company">North Partners · Bengaluru</div>
+      <p class="exp-desc">End-to-end content strategies for clients across sectors. Brand audits, audience research, campaign writing, and performance tracking — owning the full content function.</p>
+      <div class="exp-tags"><span class="exp-tag">Content Strategy</span><span class="exp-tag">Brand Messaging</span><span class="exp-tag">Copywriting</span></div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Oct 2021 — Dec 2025</div>
+      <div class="exp-title">International Content & Marketing Manager</div>
+      <div class="exp-company">Comico · Japan (Remote)</div>
+      <p class="exp-desc">Sole marketing function for a Japan-headquartered manga/webtoon platform with millions of readers across Asia. Owned brand messaging, campaign content, and audience strategy across multiple markets for 4+ years — entirely independently.</p>
+      <div class="exp-tags"><span class="exp-tag">International Marketing</span><span class="exp-tag">Campaign Writing</span><span class="exp-tag">Brand Voice</span></div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Oct 2023 — May 2024</div>
+      <div class="exp-title">Market & Content Strategy Consultant</div>
+      <div class="exp-company">TripFactory.com · Remote</div>
+      <p class="exp-desc">Strategic content and positioning recommendations for high-value clients. Designed and sold 100+ personalised travel solutions through consultative selling and tailored content strategy.</p>
+      <div class="exp-tags"><span class="exp-tag">Consultative Strategy</span><span class="exp-tag">Market Research</span><span class="exp-tag">Client Success</span></div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Jan 2022 — Present</div>
+      <div class="exp-title">Freelance Ghostwriter & Content Specialist</div>
+      <div class="exp-company">Self-Employed · Remote</div>
+      <p class="exp-desc">100,000+ words of fiction, non-fiction, and custom content delivered for international clients. Full lifecycle ownership from brief to delivery. High retention and repeat business built on consistent quality.</p>
+      <div class="exp-tags"><span class="exp-tag">Ghostwriting</span><span class="exp-tag">Fiction & Non-Fiction</span><span class="exp-tag">Voice Adaptation</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="section-label fade-in">Portfolio</div>
+  <h2 class="section-heading fade-in">Selected <em>projects.</em></h2>
+  <div class="work-grid">
+    <div class="work-card fade-in">
+      <div class="work-card-cat">International Brand Strategy</div>
+      <div class="work-card-title">Comico — Multi-Market Content System</div>
+      <p class="work-card-desc">4+ years owning the full content and brand strategy function for Japan's leading webtoon platform. Built messaging frameworks and seasonal campaigns driving sustained audience growth across Asia.</p>
+      <div class="exp-tags" style="margin-bottom:1.5rem"><span class="exp-tag">Brand Voice</span><span class="exp-tag">Campaign Writing</span><span class="exp-tag">Audience Growth</span></div>
+      <span class="work-card-link">Case Study →</span>
+    </div>
+    <div class="work-card fade-in">
+      <div class="work-card-cat">Original Fiction · Film Adaptation</div>
+      <div class="work-card-title">The Hospital Pill — Debut Novella</div>
+      <p class="work-card-desc">A literary novella about grief, love, and small moments that matter. Currently under discussion for adaptation into a short Instagram film by a renowned Dehradun-based content creator and actor.</p>
+      <div class="exp-tags" style="margin-bottom:1.5rem"><span class="exp-tag">Literary Fiction</span><span class="exp-tag">Narrative Structure</span><span class="exp-tag">Film Adaptation</span></div>
+      <span class="work-card-link">Read Excerpt →</span>
+    </div>
+    <div class="work-card fade-in">
+      <div class="work-card-cat">MBA Capstone · Marketing Strategy</div>
+      <div class="work-card-title">Marketplace Strategy & Go-to-Market</div>
+      <p class="work-card-desc">Capstone project covering marketplace business strategy, brand positioning, and full go-to-market planning. Demonstrates structured strategic thinking applied to a real-world business challenge.</p>
+      <div class="exp-tags" style="margin-bottom:1.5rem"><span class="exp-tag">Market Research</span><span class="exp-tag">Brand Positioning</span><span class="exp-tag">GTM Strategy</span></div>
+      <span class="work-card-link">View Details →</span>
+    </div>
+    <div class="work-card fade-in">
+      <div class="work-card-cat">Ghostwriting · 100K+ Words</div>
+      <div class="work-card-title">International Ghostwriting Portfolio</div>
+      <p class="work-card-desc">High-volume fiction and non-fiction writing across multiple client voices and genres. Consistent repeat business, strong satisfaction ratings, and on-time delivery across all projects.</p>
+      <div class="exp-tags" style="margin-bottom:1.5rem"><span class="exp-tag">Fiction</span><span class="exp-tag">Non-Fiction</span><span class="exp-tag">Voice Adaptation</span></div>
+      <span class="work-card-link">View Samples →</span>
+    </div>
+    <div class="work-card fade-in">
+      <div class="work-card-cat">Consultative Sales · Client Success</div>
+      <div class="work-card-title">100+ Deals Closed — TripFactory</div>
+      <p class="work-card-desc">Designed and sold 100+ personalised travel solutions through consultative selling, needs analysis, and tailored content. Built long-term client relationships through proactive communication.</p>
+      <div class="exp-tags" style="margin-bottom:1.5rem"><span class="exp-tag">Consultative Selling</span><span class="exp-tag">Client Retention</span><span class="exp-tag">Personalisation</span></div>
+      <span class="work-card-link">View Details →</span>
+    </div>
+    <div class="work-card fade-in">
+      <div class="work-card-cat">ESG & Sustainability Content</div>
+      <div class="work-card-title">Published Research — Blockchain & Forest Value Chains</div>
+      <p class="work-card-desc">Independently authored and published research paper on market access for tribal forest communities. Rare depth for ESG, green brand, and sustainability storytelling roles.</p>
+      <div class="exp-tags" style="margin-bottom:1.5rem"><span class="exp-tag">ESG Storytelling</span><span class="exp-tag">Research Writing</span><span class="exp-tag">Sustainability</span></div>
+      <span class="work-card-link">Read Paper →</span>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" id="skills">
+  <div class="section-label fade-in">Capabilities</div>
+  <h2 class="section-heading fade-in">What I <em>bring.</em></h2>
+  <div class="skills-grid">
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Content & Writing</div>
+      <ul class="skill-list">
+        <li>Content Strategy & Planning</li>
+        <li>Brand Voice Development</li>
+        <li>Campaign Copywriting</li>
+        <li>Short & Long-form Writing</li>
+        <li>Ghostwriting</li>
+        <li>Scriptwriting</li>
+        <li>Editing & Proofreading</li>
+      </ul>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Strategy & Marketing</div>
+      <ul class="skill-list">
+        <li>Brand Positioning</li>
+        <li>Integrated Campaigns</li>
+        <li>Market Research</li>
+        <li>Audience Segmentation</li>
+        <li>Performance Analysis</li>
+        <li>D2C & B2C Marketing</li>
+        <li>ESG & Sustainability Marketing</li>
+      </ul>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Communication</div>
+      <ul class="skill-list">
+        <li>Cross-Cultural Communication</li>
+        <li>Client Consultation</li>
+        <li>Stakeholder Management</li>
+        <li>Remote Collaboration</li>
+        <li>Consultative Selling</li>
+        <li>Active Listening</li>
+        <li>Client Retention</li>
+      </ul>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Tools & Process</div>
+      <ul class="skill-list">
+        <li>Google Workspace</li>
+        <li>Microsoft Office</li>
+        <li>Zoom / Slack</li>
+        <li>CRM Management</li>
+        <li>Research & Analysis</li>
+        <li>AI-assisted Workflow</li>
+        <li>Independent End-to-End Delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="writing" id="writing">
+  <div class="section-label fade-in">Published Writing</div>
+  <h2 class="section-heading fade-in">Words that <em>exist.</em></h2>
+  <div class="writing-grid">
+    <a class="writing-item fade-in" href="#">
+      <div class="writing-num">01</div>
+      <div class="writing-content"><div class="writing-type">Article · Poetry & Culture</div><div class="writing-title">World Poetry Day 2025</div><p class="writing-desc">Exploring poetry's power to unite and inspire across cultures and generations — written for a live publication.</p></div>
+    </a>
+    <a class="writing-item fade-in" href="#">
+      <div class="writing-num">02</div>
+      <div class="writing-content"><div class="writing-type">Guide · Content Marketing</div><div class="writing-title">The Content Marketing Guide</div><p class="writing-desc">A step-by-step guide to content marketing strategies and best practices. Research-based and actionable.</p></div>
+    </a>
+    <a class="writing-item fade-in" href="#">
+      <div class="writing-num">03</div>
+      <div class="writing-content"><div class="writing-type">Article · Environment & Policy</div><div class="writing-title">Biodiversity & Conservation Funding</div><p class="writing-desc">Covering the Global Biodiversity Framework and the realities of international environmental conservation funding.</p></div>
+    </a>
+    <a class="writing-item fade-in" href="#">
+      <div class="writing-num">04</div>
+      <div class="writing-content"><div class="writing-type">Analysis · Publishing & Culture</div><div class="writing-title">From Fanfiction to Bestseller</div><p class="writing-desc">An analysis of the fanfiction-to-publishing pipeline and its growing influence on mainstream literary culture.</p></div>
+    </a>
+    <a class="writing-item fade-in" href="#">
+      <div class="writing-num">05</div>
+      <div class="writing-content"><div class="writing-type">Fiction · Debut Novella</div><div class="writing-title">The Hospital Pill — Excerpt</div><p class="writing-desc">Opening chapter of the debut novella, currently under discussion for adaptation into an Instagram short film.</p></div>
+    </a>
+    <a class="writing-item fade-in" href="#">
+      <div class="writing-num">06</div>
+      <div class="writing-content"><div class="writing-type">Research Paper · ResearchGate</div><div class="writing-title">Blockchain & Tribal Forest Value Chains</div><p class="writing-desc">Published independent research on improving market access for tribal women collectors via blockchain traceability.</p></div>
+    </a>
+  </div>
+</section>
+
+<section class="research" id="research">
+  <div class="section-label fade-in">Published Research</div>
+  <div class="research-inner">
+    <div class="fade-in">
+      <p class="research-meta">Independent Research · Published on ResearchGate · 2023</p>
+      <h3 class="research-title">"Improving Traceability and Market Access in India's Non-Timber Forest Product Value Chains: A Blockchain Framework for Tribal Women Collectors"</h3>
+      <p class="research-desc">An independently authored and published research paper applying rigorous methodology to a complex market access problem. Demonstrates the ability to research deeply, think structurally, and write with precision on complex topics. Grounded in direct fieldwork across five Indian government departments — Forest Departments of Uttarakhand and Tripura, Central Sericulture Research & Training Institute, Apiculture Department (Govt. of West Bengal), and Sre International Rubber Plantation.</p>
+    </div>
+    <div class="research-right fade-in">
+      <div class="research-right-label">Research Keywords</div>
+      <span class="research-keyword">Blockchain</span>
+      <span class="research-keyword">Tribal Economy</span>
+      <span class="research-keyword">Market Access</span>
+      <span class="research-keyword">Supply Chain</span>
+      <span class="research-keyword">Non-Timber Forest Products</span>
+      <span class="research-keyword">Women Collectors</span>
+      <span class="research-keyword">Traceability</span>
+      <span class="research-keyword">ESG</span>
+      <span class="research-keyword">Sustainability</span>
+      <span class="research-keyword">India</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-heading">Let's make<br><em>something good.</em></h2>
+  <p class="contact-sub">Open to content strategy, brand storytelling, ghostwriting, and marketing roles. Remote-friendly. Available immediately.</p>
+  <div class="contact-links">
+    <a href="mailto:subarnabhowmik22@gmail.com" class="contact-link primary">Email Me</a>
+    <a href="tel:+918414929781" class="contact-link">+91 8414929781</a>
+    <a href="https://linkedin.com/in/subarna-bhowmik-b2439121a" target="_blank" class="contact-link">LinkedIn</a>
+  </div>
+  <div class="contact-divider"></div>
+  <div class="contact-details">
+    <div class="contact-detail"><strong>Location</strong>Bengaluru, Karnataka, India</div>
+    <div class="contact-detail"><strong>Availability</strong>Immediate · Remote Ready</div>
+    <div class="contact-detail"><strong>Open To</strong>Content · Strategy · Storytelling</div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Subarna Bhowmik</span>
+  <span class="footer-copy">© 2026 · Content Strategist & Brand Storyteller</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(14,14,14,0.06)' : 'none';
+  });
+</script>
+</body>
+</html>
